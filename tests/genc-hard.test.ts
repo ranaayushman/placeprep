@@ -9,6 +9,7 @@ const MIN: Record<string, number> = {
   "r-alpha": 14, "r-statement": 14,
   "t-java": 30, "t-python": 30, "t-dbms": 20, "t-cloud": 12,
   "t-debug": 50, "t-debug-py": 50,
+  "t-debug-c1": 50, "t-debug-c2": 40, "t-web": 12, "t-genai": 12,
 };
 
 describe("static hard banks", () => {

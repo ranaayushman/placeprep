@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { generate, TOPICS, toView } from "@/lib/questions";
 
 const SEEDS = 400;
+// JavaScript questions are about these values themselves (typeof NaN, undefined, "[object Object]"), so they are not leaks from a broken generator.
+const LITERALS_OK = new Set(["t-web"]);
 
 describe.each(TOPICS.map((t) => [t.id, t] as const))("topic %s", (id, topic) => {
   it("generates valid, deterministic questions", () => {
@@ -11,7 +13,7 @@ describe.each(TOPICS.map((t) => [t.id, t] as const))("topic %s", (id, topic) => 
       expect(again).toEqual(q);
 
       const text = [q.prompt, q.code ?? "", q.explanation, ...q.options].join(" | ");
-      expect(text, `${id}:${seed}`).not.toMatch(/NaN|undefined|Infinity|None of these|\[object/);
+      if (!LITERALS_OK.has(id)) expect(text, `${id}:${seed}`).not.toMatch(/NaN|undefined|Infinity|None of these|\[object/);
 
       if (q.kind === "essay") {
         expect(q.answer).toBe(-1);

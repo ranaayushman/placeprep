@@ -10,6 +10,7 @@ import { HARD } from "./hard";
 import { mixWith, VARIETY } from "./variety";
 import { codingTopics } from "./code-problems";
 import { gencTopics } from "./genc";
+import { genc2027Topics } from "./genc-2027";
 import { STATIC_HARD } from "./genc-hard";
 import { rng, staticMcq } from "./rng";
 
@@ -31,7 +32,7 @@ const essayTopic: Topic = {
   }),
 };
 
-export const TOPICS: Topic[] = [...reasoningTopics, ...mathTopics, ...verbalTopics, ...pseudocodeTopics, ...puzzleTopics, ...gameTopics, ...technicalTopics, ...gencTopics, essayTopic, ...codingTopics].map((t) => ({
+export const TOPICS: Topic[] = [...reasoningTopics, ...mathTopics, ...verbalTopics, ...pseudocodeTopics, ...puzzleTopics, ...gameTopics, ...technicalTopics, ...gencTopics, ...genc2027Topics, essayTopic, ...codingTopics].map((t) => ({
   ...t,
   // Extra standard templates for topics that had only one, then the hard tier where it exists.
   ...(VARIETY[t.id] ? { generate: mixWith(t.generate, VARIETY[t.id]) } : {}),

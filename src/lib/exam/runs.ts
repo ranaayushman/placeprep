@@ -21,8 +21,8 @@ const APTITUDE: PaperDef = { slug: "aptitude", examId: "genc-aptitude", title: "
 const coding = (examId: string, cluster: string): PaperDef => ({ slug: "coding", examId, title: "Coding", blurb: `The technical round for the ${cluster} cluster: coding problems, SQL queries, code debugging and tech MCQs.` });
 
 export const GENC_VARIANTS = {
-  java: { label: "Java + SQL + web", papers: [COMMUNICATION, APTITUDE, coding("genc-coding-java", "Java + SQL + web")] },
-  python: { label: "Python + SQL + cloud", papers: [COMMUNICATION, APTITUDE, coding("genc-coding-python", "Python + SQL + cloud")] },
+  java: { label: "Skill Cluster 1 · Java, SQL, web, Gen AI", papers: [COMMUNICATION, APTITUDE, coding("genc-coding-java", "Java, SQL, HTML/CSS/JS and Gen AI")] },
+  python: { label: "Skill Cluster 2 · Python, SQL, cloud, Gen AI", papers: [COMMUNICATION, APTITUDE, coding("genc-coding-python", "Python, SQL, cloud and Gen AI")] },
 } as const;
 export type GencVariant = keyof typeof GENC_VARIANTS;
 export const isGencVariant = (v: string): v is GencVariant => v in GENC_VARIANTS;

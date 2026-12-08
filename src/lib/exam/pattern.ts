@@ -77,17 +77,23 @@ export const DELOITTE_NLA_PATTERN: SectionSpec[] = [
 ];
 
 /**
- * Cognizant GenC common assessment (GenC / GenC Pro / GenC Next share one paper; the technical score
- * decides the track). Cognizant publishes only the round names; sizes follow candidate reports from the
- * Nov–Dec 2025 drive (GeeksforGeeks, PrepInsta) and PlacementPreparation (Nov 2026):
+ * Cognizant GenC 2027 campus drive. The official student brochure (Dec 2026) gives the process and the skill clusters:
+ *   Round 1 (online): communication and aptitude assessment. Round 2 (offline, on a platform): technical assessment.
+ *   Round 3 (offline): technical interview. One attempt per assessment; all three assessments are mandatory.
+ *   Skill Cluster 1 (default): Java, ANSI SQL, HTML, CSS, JavaScript, Gen AI — 85% of questions on Java and ANSI SQL.
+ *   Skill Cluster 2: Python, ANSI SQL, Cloud fundamentals, Gen AI — 85% on Python and ANSI SQL.
+ *   Skill Cluster 3: C#, ANSI SQL, HTML, CSS, JavaScript, Gen AI — not simulated (no C# judge yet).
+ * The brochure gives no section sizes or timers, so those still follow candidate reports from the Nov–Dec 2025 drive
+ * (GeeksforGeeks, PrepInsta, PlacementPreparation):
  *
  *   Aptitude ~80 min: Quant 25 / 30 min, Logical 30 / 35 min, Verbal 15 / 15 min
  *   Games 50 min: 4 games picked from a larger set (PrepInsta 2025). Simulated as 6 MCQ rounds each of
  *   Geo-Sudo, Switch, Digit and Motion challenge (see lib/questions/games.ts).
- *   Technical 120 min, one timer: 2 coding + 2 SQL queries + 20 code-debugging MCQs + 10 tech MCQs.
- *   Clusters (chosen at the pre-placement talk): Java + SQL + web, or Python + SQL + cloud. One mock entry each.
+ *   Technical 120 min, one timer: 2 coding + 2 SQL queries + 30 MCQs. The MCQ mix follows the 2027 clusters
+ *   (lib/questions/genc-2027.ts): Java cluster 29 of 34 questions on Java/SQL (85%), 5 on HTML/CSS/JS and Gen AI;
+ *   Python cluster 29 on Python/SQL, 5 on cloud and Gen AI.
  *
- * Not simulated yet: the 60-min AI communication round (speaking), and the Grid and Inductive games.
+ * Not simulated yet: the AI communication round (speaking), and the Grid and Inductive games.
  * No negative marking.
  */
 const GENC_APTITUDE: SectionSpec[] = [
@@ -109,12 +115,14 @@ const GENC_APTITUDE: SectionSpec[] = [
 
 export const COGNIZANT_GENC_PATTERN: SectionSpec[] = [
   ...GENC_APTITUDE,
-  { section: "technical", questions: 34, minutes: 120, topics: { "c-genc": 2, "c-sql": 2, "t-debug": 20, "t-java": 6, "t-dbms": 4 } },
+  // 2 + 2 + 15 + 6 + 4 = 29 of 34 on Java and SQL (85%); 3 HTML/CSS/JS + 2 Gen AI.
+  { section: "technical", questions: 34, minutes: 120, topics: { "c-genc": 2, "c-sql": 2, "t-debug-c1": 15, "t-java": 6, "t-dbms": 4, "t-web": 3, "t-genai": 2 } },
 ];
 
 export const COGNIZANT_GENC_PYTHON_PATTERN: SectionSpec[] = [
   ...GENC_APTITUDE,
-  { section: "technical", questions: 34, minutes: 120, topics: { "c-genc": 2, "c-sql": 2, "t-debug-py": 20, "t-python": 6, "t-dbms": 2, "t-cloud": 2 } },
+  // 2 + 2 + 15 + 6 + 4 = 29 of 34 on Python and SQL (85%); 3 cloud + 2 Gen AI.
+  { section: "technical", questions: 34, minutes: 120, topics: { "c-genc": 2, "c-sql": 2, "t-debug-c2": 15, "t-python": 6, "t-dbms": 4, "t-cloud": 3, "t-genai": 2 } },
 ];
 
 /**
@@ -156,7 +164,7 @@ export const EXAMS = [
     pattern: COGNIZANT_GENC_PATTERN,
     // Deliberately above the real paper (1.5–2×): most questions come from the hard tier.
     level: "hard" as ExamLevel,
-    note: "Reported 2025–26 pattern, pitched 1.5–2× harder than the real paper so the real one feels easy. Aptitude first, then one 120-minute technical round for the Java + SQL cluster: 2 coding problems and 2 SQL queries judged on hidden tests, 20 code-debugging MCQs (Java, C, JavaScript, SQL) and 10 Java/SQL MCQs. A 50-minute game round (Geo-Sudo, Switch, Digit and Motion challenges) sits between aptitude and technical. The AI communication round and the Grid and Inductive games are not simulated yet.",
+    note: "2027 drive (Skill Cluster 1), pitched 1.5–2× harder than the real paper so the real one feels easy. Aptitude first, then one 120-minute technical round: 2 coding problems and 2 SQL queries judged on hidden tests, 15 code-debugging MCQs (Java, JavaScript, SQL), 10 Java/SQL MCQs and 5 on HTML/CSS/JavaScript and Gen AI. 85% of the technical round is Java and SQL, as in the brochure. A 50-minute game round (Geo-Sudo, Switch, Digit and Motion challenges) sits between aptitude and technical. The AI communication round and the Grid and Inductive games are not simulated yet.",
   },
   {
     id: "cognizant-genc-python",
@@ -165,7 +173,7 @@ export const EXAMS = [
     short: "Cognizant GenC (Python)",
     pattern: COGNIZANT_GENC_PYTHON_PATTERN,
     level: "hard" as ExamLevel,
-    note: "Pitched 1.5–2× harder than the real paper. Same aptitude and game rounds, then the technical round for the Python + SQL + cloud cluster: 2 coding problems (solve them in Python) and 2 SQL queries judged on hidden tests, 20 code-debugging MCQs (Python, C, JavaScript, SQL) and 10 Python/SQL/cloud MCQs.",
+    note: "Pitched 1.5–2× harder than the real paper. Same aptitude and game rounds, then the technical round for Skill Cluster 2 (Python, SQL, cloud, Gen AI): 2 coding problems (solve them in Python) and 2 SQL queries judged on hidden tests, 15 code-debugging MCQs (Python, SQL), 10 Python/SQL MCQs and 5 on cloud and Gen AI.",
   },
   {
     id: "cognizant-genc-hard",
@@ -197,13 +205,13 @@ export const EXAMS = [
 const GENC_COMMUNICATION: SectionSpec[] = [GENC_APTITUDE.find((s) => s.section === "verbal")!, { section: "writing", questions: 1, minutes: 20 }];
 const GENC_APTITUDE_PAPER: SectionSpec[] = GENC_APTITUDE.filter((s) => s.section !== "verbal");
 const gencCoding = (full: SectionSpec[]): SectionSpec[] => full.filter((s) => s.section === "technical");
-const GENC_PAPER_NOTE = "Pitched 1.5–2× harder than the real paper. Part of the Cognizant GenC drive: take the three papers whenever you like and your combined score appears once all three are done.";
+const GENC_PAPER_NOTE = "Pitched 1.5–2× harder than the real paper. Part of the Cognizant GenC 2027 drive: take the three papers whenever you like and your combined score appears once all three are done. In the real drive, Communication and Aptitude are Round 1 (online) and the technical paper is Round 2 (offline), with one attempt each.";
 
 export const PAPER_EXAMS = [
   { id: "genc-communication", company: "Cognizant", name: "GenC · Communication paper", short: "GenC Communication", pattern: GENC_COMMUNICATION, level: "hard" as ExamLevel, note: GENC_PAPER_NOTE },
   { id: "genc-aptitude", company: "Cognizant", name: "GenC · Aptitude paper", short: "GenC Aptitude", pattern: GENC_APTITUDE_PAPER, level: "hard" as ExamLevel, note: GENC_PAPER_NOTE },
-  { id: "genc-coding-java", company: "Cognizant", name: "GenC · Coding paper (Java + SQL cluster)", short: "GenC Coding (Java)", pattern: gencCoding(COGNIZANT_GENC_PATTERN), level: "hard" as ExamLevel, note: GENC_PAPER_NOTE },
-  { id: "genc-coding-python", company: "Cognizant", name: "GenC · Coding paper (Python + SQL cluster)", short: "GenC Coding (Python)", pattern: gencCoding(COGNIZANT_GENC_PYTHON_PATTERN), level: "hard" as ExamLevel, note: GENC_PAPER_NOTE },
+  { id: "genc-coding-java", company: "Cognizant", name: "GenC · Technical paper (Skill Cluster 1: Java, SQL, web, Gen AI)", short: "GenC Coding (Java)", pattern: gencCoding(COGNIZANT_GENC_PATTERN), level: "hard" as ExamLevel, note: GENC_PAPER_NOTE },
+  { id: "genc-coding-python", company: "Cognizant", name: "GenC · Technical paper (Skill Cluster 2: Python, SQL, cloud, Gen AI)", short: "GenC Coding (Python)", pattern: gencCoding(COGNIZANT_GENC_PYTHON_PATTERN), level: "hard" as ExamLevel, note: GENC_PAPER_NOTE },
 ] as const;
 
 export type ExamId = (typeof EXAMS)[number]["id"];
